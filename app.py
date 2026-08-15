@@ -777,26 +777,26 @@ def create_kpi_metric(
     icon="📊",
     risk=False,
 ):
-    """Create a professional KPI card."""
+    """Premium theme-aware KPI card."""
 
     if risk:
-       return f"""<div class="kpi-card">
-    	<div class="kpi-top">
-        	<div class="kpi-icon">{icon}</div>
-    	</div>
+        card_class = "risk-card"
 
-    		<div class="kpi-label">{title}</div>
+        return f"""
+        <div class="{card_class}">
+            <div class="risk-label">
+                {icon} &nbsp; {title}
+            </div>
 
-    		<div class="kpi-value">{value}</div>
+            <div class="risk-value">
+                {value}
+            </div>
 
-    {
-        f'<div class="kpi-change {change_class}">{change}</div>'
-        if change
-        else ""
-    }
-		</div>"""
-
-	
+            <div class="kpi-change change-negative">
+                {change if change else "High exposure"}
+            </div>
+        </div>
+        """
 
     change_class = {
         "positive": "change-positive",
@@ -804,26 +804,27 @@ def create_kpi_metric(
         "neutral": "change-neutral",
     }.get(change_type, "change-neutral")
 
-    change_html = ""
-
-    if change:
-        change_html = f"""
-        <div class="kpi-change {change_class}">
-            {change}
-        </div>
-        """
-
     return f"""
     <div class="kpi-card">
+
         <div class="kpi-top">
             <div class="kpi-icon">{icon}</div>
         </div>
 
-        <div class="kpi-label">{title}</div>
+        <div class="kpi-label">
+            {title}
+        </div>
 
-        <div class="kpi-value">{value}</div>
+        <div class="kpi-value">
+            {value}
+        </div>
 
-        {change_html}
+        {
+            f'<div class="kpi-change {change_class}">{change}</div>'
+            if change
+            else ""
+        }
+
     </div>
     """
 
