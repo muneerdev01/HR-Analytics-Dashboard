@@ -47,12 +47,12 @@ if "df_filtered" not in st.session_state:
 
 THEMES = {
     "light": {
-        "app_bg": "#F4F7FB",
+        "app_bg": "#F6F8FC",
         "sidebar_bg": "#FFFFFF",
         "card_bg": "#FFFFFF",
         "card_border": "#E2E8F0",
-        "text": "#172033",
-        "muted": "#64748B",
+        "text": "#0F172A",
+        "muted": "#475569",
         "primary": "#2563EB",
         "primary_dark": "#1D4ED8",
         "secondary": "#7C3AED",
@@ -68,9 +68,9 @@ THEMES = {
         "app_bg": "#0B1220",
         "sidebar_bg": "#111827",
         "card_bg": "#111B2E",
-        "card_border": "#24324A",
+        "card_border": "#334155",
         "text": "#F8FAFC",
-        "muted": "#94A3B8",
+        "muted": "#CBD5E1",
         "primary": "#60A5FA",
         "primary_dark": "#3B82F6",
         "secondary": "#A78BFA",
@@ -291,7 +291,7 @@ st.markdown(
        ======================================================== */
 
     .kpi-card {{
-        background: {theme["card_bg"]};
+        background: linear-gradient(145deg, {theme["card_bg"]}, {theme["app_bg"]});
         border: 1px solid {theme["card_border"]};
         border-radius: 18px;
         padding: 19px;
@@ -458,6 +458,182 @@ st.markdown(
     .stDownloadButton button {{
         border-radius: 10px;
         border: 1px solid {theme["card_border"]};
+    }}
+
+    /* ========================================================
+       ACCESSIBILITY + HIGH CONTRAST CONTROLS
+       ======================================================== */
+
+    html, body, [data-testid="stAppViewContainer"] {{
+        color: {theme["text"]};
+    }}
+
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMarkdownContainer"] strong,
+    [data-testid="stMarkdownContainer"] small {{
+        color: {theme["text"]};
+    }}
+
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] .stCaption {{
+        color: {theme["text"]} !important;
+    }}
+
+    /* Selectboxes: readable text in both themes */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input {{
+        color: {theme["text"]} !important;
+        -webkit-text-fill-color: {theme["text"]} !important;
+    }}
+
+    div[data-baseweb="select"] > div {{
+        background: {theme["input_bg"]} !important;
+        border: 1px solid {theme["card_border"]} !important;
+        box-shadow: 0 2px 8px {theme["shadow"]};
+    }}
+
+    /* Dropdown/popover content */
+    [data-baseweb="popover"],
+    [data-baseweb="menu"],
+    [role="listbox"] {{
+        background: {theme["card_bg"]} !important;
+        color: {theme["text"]} !important;
+    }}
+
+    [role="option"] {{
+        color: {theme["text"]} !important;
+        background: {theme["card_bg"]} !important;
+    }}
+
+    [role="option"]:hover,
+    [aria-selected="true"] {{
+        background: rgba(37, 99, 235, 0.14) !important;
+        color: {theme["text"]} !important;
+    }}
+
+    /* KPI cards: stronger hierarchy and contrast */
+    .kpi-card {{
+        position: relative;
+        overflow: hidden;
+    }}
+
+    .kpi-card::before {{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, {theme["primary"]}, {theme["secondary"]});
+    }}
+
+    .kpi-icon {{
+        background: rgba(96, 165, 250, 0.16);
+        border: 1px solid rgba(96, 165, 250, 0.22);
+    }}
+
+    .kpi-label {{
+        color: {theme["muted"]} !important;
+    }}
+
+    .kpi-value {{
+        color: {theme["text"]} !important;
+        text-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    }}
+
+    .risk-card {{
+        box-shadow: 0 8px 24px {theme["shadow"]};
+    }}
+
+    /* Native Streamlit metrics */
+    [data-testid="stMetric"] {{
+        background: {theme["card_bg"]};
+        border: 1px solid {theme["card_border"]};
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: 0 6px 18px {theme["shadow"]};
+    }}
+
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] p {{
+        color: {theme["muted"]} !important;
+    }}
+
+    [data-testid="stMetricValue"] {{
+        color: {theme["text"]} !important;
+    }}
+
+    [data-testid="stMetricDelta"] {{
+        font-weight: 700;
+    }}
+
+    /* Tabs */
+    button[data-baseweb="tab"] {{
+        color: {theme["muted"]} !important;
+        font-weight: 700;
+    }}
+
+    button[data-baseweb="tab"][aria-selected="true"] {{
+        color: {theme["primary"]} !important;
+    }}
+
+    /* Expanders and containers */
+    [data-testid="stExpander"] {{
+        background: {theme["card_bg"]};
+        border: 1px solid {theme["card_border"]};
+        border-radius: 14px;
+    }}
+
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] summary p {{
+        color: {theme["text"]} !important;
+    }}
+
+    /* Slider labels and values */
+    [data-testid="stSlider"] label,
+    [data-testid="stSlider"] [data-testid="stMarkdownContainer"] {{
+        color: {theme["text"]} !important;
+    }}
+
+    /* Dataframes / tables */
+    [data-testid="stDataFrame"] {{
+        background: {theme["card_bg"]};
+        box-shadow: 0 6px 18px {theme["shadow"]};
+    }}
+
+    /* Buttons */
+    .stButton > button,
+    .stDownloadButton > button {{
+        background: {theme["card_bg"]} !important;
+        color: {theme["text"]} !important;
+        border: 1px solid {theme["card_border"]} !important;
+        font-weight: 700;
+        transition: all 0.2s ease;
+    }}
+
+    .stButton > button:hover,
+    .stDownloadButton > button:hover {{
+        border-color: {theme["primary"]} !important;
+        color: {theme["primary"]} !important;
+        transform: translateY(-1px);
+    }}
+
+    /* Plotly chart frame */
+    [data-testid="stPlotlyChart"] {{
+        border: 1px solid {theme["card_border"]};
+        border-radius: 16px;
+        padding: 4px;
+        background: {theme["chart_bg"]};
+        box-shadow: 0 6px 18px {theme["shadow"]};
+    }}
+
+    /* Section titles */
+    .section-title {{
+        text-shadow: 0 1px 1px rgba(0,0,0,0.08);
     }}
 
     /* ========================================================
