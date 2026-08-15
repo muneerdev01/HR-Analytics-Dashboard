@@ -780,15 +780,23 @@ def create_kpi_metric(
     """Create a professional KPI card."""
 
     if risk:
-        return f"""
-        <div class="risk-card">
-            <div class="risk-label">{icon} {title}</div>
-            <div class="risk-value">{value}</div>
-            <div class="kpi-change change-negative">
-                {change if change else "High exposure"}
-            </div>
-        </div>
-        """
+       return f"""<div class="kpi-card">
+    	<div class="kpi-top">
+        	<div class="kpi-icon">{icon}</div>
+    	</div>
+
+    		<div class="kpi-label">{title}</div>
+
+    		<div class="kpi-value">{value}</div>
+
+    {
+        f'<div class="kpi-change {change_class}">{change}</div>'
+        if change
+        else ""
+    }
+		</div>"""
+
+	
 
     change_class = {
         "positive": "change-positive",
